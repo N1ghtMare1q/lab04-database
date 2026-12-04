@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Видалити книгу</title>
+</head>
+<body>
+    <main>
+        <h1>Видалити «{{ title }}»?</h1>
+
+        {% if error %}
+            <p role="alert">{{ error }}</p>
+        {% else %}
+            <form method="post" action="{{ url_for('delete_book', book_id=book_id) }}">
+                <button type="submit">Підтвердити видалення</button>
+            </form>
+        {% endif %}
+
+        <p><a href="{{ url_for('catalog') }}">До каталогу</a></p>
+    </main>
+</body>
+</html>

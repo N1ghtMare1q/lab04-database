@@ -1,0 +1,2 @@
+Flask
+-r ../console_app/requirements.txt

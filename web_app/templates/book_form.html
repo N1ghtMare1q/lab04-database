@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Додати книгу</title>
+</head>
+<body>
+    <main>
+        <h1>Додати книгу</h1>
+
+        {% if error %}
+            <p role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('create_book') }}">
+            <p>
+                <label>Назва
+                    <input name="title" required maxlength="200"
+                           value="{{ form.get('title', '') }}">
+                </label>
+            </p>
+            <p>
+                <label>ISBN (13 цифр)
+                    <input name="isbn" required inputmode="numeric" maxlength="13"
+                           value="{{ form.get('isbn', '') }}">
+                </label>
+            </p>
+            <p>
+                <label>Ціна, грн
+                    <input name="price" required inputmode="decimal"
+                           value="{{ form.get('price', '') }}">
+                </label>
+            </p>
+            <p>
+                <label>Залишок, шт.
+                    <input name="stock" type="number" min="0" required
+                           value="{{ form.get('stock', '0') }}">
+                </label>
+            </p>
+            <p>
+                <label>Автор
+                    <select name="author_id" required>
+                        <option value="">Обери автора</option>
+                        {% for id, name in authors %}
+                            <option value="{{ id }}"
+                                {% if form.get('author_id') == id|string %}selected{% endif %}>
+                                {{ name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </p>
+            <p>
+                <label>Категорія
+                    <select name="category_id" required>
+                        <option value="">Обери категорію</option>
+                        {% for id, name in categories %}
+                            <option value="{{ id }}"
+                                {% if form.get('category_id') == id|string %}selected{% endif %}>
+                                {{ name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </p>
+
+            <button type="submit">Зберегти</button>
+            <a href="{{ url_for('catalog') }}">До каталогу</a>
+        </form>
+    </main>
+</body>
+</html>
